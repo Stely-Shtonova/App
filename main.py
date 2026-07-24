@@ -35,6 +35,17 @@ def create_user():
     con.close()
     return jsonify({'success': True})
 
+@app.route('/users/<email>', methods = ['GET'])
+def user_info(email):
+    con = sqlite3.connect('users.db')
+    cursor = con.cursor()
+    existing_email = cursor.execute('SELECT email FROM users WHERE email = ?', (email, )).fetchone()
+    if existing_email:
+        info = cursor.execute('SELECT first_name, last_name, age, birth_date, profile_image FROM users WHERE email = ?', (email, )).fetchone()
+        con.close()
+        return jsonify(info)
+    con.close()
+    return jsonify({'success': False, 'message': 'User with this email does not exist!'})
 
 @app.route('/users/<email>', methods=['DELETE'])
 def delete_email(email):
