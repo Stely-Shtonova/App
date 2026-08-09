@@ -1,5 +1,6 @@
 package com.example.myapp
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import com.example.myapp.databinding.ActivityMainBinding
@@ -15,7 +16,11 @@ class MainActivity : AppCompatActivity() {
         binding.LoginButton.setOnClickListener {
             val message: String = binding.TextEmail.text.toString()
             Toast.makeText(this, "You entered: $message", Toast.LENGTH_SHORT).show()
+        }
 
+        binding.RegisterButton.setOnClickListener {
+           val intent = Intent(this, SecondActivity::class.java)
+            startActivity(intent)
         }
     }
 }
