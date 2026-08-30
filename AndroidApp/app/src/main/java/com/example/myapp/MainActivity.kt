@@ -18,6 +18,8 @@ class MainActivity : AppCompatActivity() {
             Toast.makeText(this, "You entered: $message", Toast.LENGTH_SHORT).show() }
 
         binding.RegisterButton.setOnClickListener {
-           val intent = Intent(this, SecondActivity::class.java)
+            val email: String = binding.TextEmail.text.toString()
+            val intent = Intent(this, SecondActivity::class.java)
+            intent.putExtra("user_email", email)
             startActivity(intent) } }
 }
